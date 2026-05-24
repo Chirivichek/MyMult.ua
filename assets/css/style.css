@@ -1,0 +1,496 @@
+/* =========================================
+   1. ТЕМИ ТА ЗМІННІ КОЛЬОРІВ
+   ========================================= */
+:root {
+    /* ОСНОВНИЙ ФОН САЙТУ (СВІТЛА ТЕМА) - Тепер приємний світло-сірий замість зеленого */
+    --bg-color: #f0f2f5;          
+    
+    --container-bg: transparent;  
+    --text-color: #1a1a1a;        /* Темний текст для світлого фону */
+    --text-muted: #666666;
+    
+/* ДОБАВЛЯЕМ ЦВЕТ ФРЕЙМА ДЛЯ СВЕТЛОЙ ТЕМЫ (например, чисто белый) */
+    --series-frame: #ffffff;
+
+    /* ЗМІННІ ДЛЯ СОРТУВАННЯ */
+    --sort-text: #555555;         /* Колір тексту сортування */
+    --sort-text-hover: #000000;   /* Колір при наведенні */
+    
+    --card-bg: transparent;       
+    --badge-bg: rgba(0,0,0,0.08);  
+    --border-color: rgba(0,0,0,0.1); 
+    --header-bg: #ffffff;         /* Світла шапка для світлої теми */
+
+    /* ЗМІННІ ДЛЯ КНОПОК АДМІНА (Яскраві) */
+    --admin-edit-bg: #ff9800;
+    --admin-delete-bg: #f44336;
+    --admin-btn-text: #ffffff;
+}
+
+.dark-theme {
+    /* ОСНОВНИЙ ФОН САЙТУ (ТЕМНА ТЕМА) - Залишаємо глибокий темний */
+    --bg-color: #0b0f19;          
+    
+    --container-bg: transparent;
+    --text-color: #eeeeee;
+    --text-muted: #9ba1ad;
+    
+/* ДОБАВЛЯЕМ ЦВЕТ ФРЕЙМА ДЛЯ ТЕМНОЙ ТЕМЫ (красивый темно-синий) */
+    --series-frame: #151a25;
+
+    /* ЗМІННІ ДЛЯ СОРТУВАННЯ (ТЕМНА ТЕМА) */
+    --sort-text: #8b92a5;         /* Світло-сірий для сортування */
+    --sort-text-hover: #ffffff;   /* Білий при наведенні */
+    
+    --card-bg: transparent;
+    --badge-bg: rgba(255,255,255,0.1);
+    --border-color: rgba(255,255,255,0.1);
+    --header-bg: #070a10;         /* Темна шапка */
+    /* ЗМІННІ ДЛЯ КНОПОК АДМІНА (Приглушені для ночі) */
+    --admin-edit-bg: #c77b00;    
+    --admin-delete-bg: #c62828;  
+    --admin-btn-text: #eeeeee;
+}
+
+/* =========================================
+   2. БАЗОВІ НАЛАШТУВАННЯ
+   ========================================= */
+html, body {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100vh;
+    scroll-behavior: smooth;
+    font-family: 'Segoe UI', Verdana, Arial, sans-serif;
+    
+    background-color: var(--bg-color);
+    background-image: url('../img/mult4.jpg'); /* Можеш прибрати, якщо хочеш чистий колір */
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: var(--text-color);
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+h1, h2, h3, h4 { margin-top: 0; color: var(--text-color); }
+a { color: #4caf50; text-decoration: none; font-weight: bold; transition: color 0.2s; }
+a:hover { color: #ff9800; }
+
+/* =========================================
+   3. ШАПКА ТА НАВІГАЦІЯ (Стиль MULT FAN)
+   ========================================= */
+.top-header {
+    background-color: #0b0f19 !important; /* Завжди стильний темний колір */
+    padding: 15px 30px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5); /* Темна тінь знизу */
+    border-bottom: 1px solid rgba(255,255,255,0.05); /* Ледь помітна лінія */
+}
+
+.nav-bar-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: transparent !important; /* ПРИБРАЛИ СВІТЛУ ПЛАШКУ */
+    padding: 0;
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.nav-left-zone { display: flex; align-items: center; gap: 35px; }
+
+/* Логотип */
+.logo-text { 
+    font-family: 'Arial Black', sans-serif !important; 
+    font-size: 26px !important; 
+    color: #ffffff !important; 
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Посилання в шапці */
+.nav-left-zone a:not(.logo-text), .nav-right-zone a { 
+    color: #a0a5b1 !important; /* Світло-сірий колір як на еталоні */
+    font-size: 13px !important; 
+    font-weight: 600 !important;
+    text-transform: uppercase; /* Всі літери великі */
+    letter-spacing: 0.5px;
+}
+
+.nav-left-zone a:hover, .nav-right-zone a:hover { 
+    color: #ffffff !important; /* Стають білими при наведенні */
+}
+
+/* Пошук */
+.nav-search-zone { flex-grow: 1; max-width: 400px; margin: 0 30px; }
+
+.header-search-input {
+    width: 100%; 
+    padding: 8px 15px !important; 
+    border: none !important; 
+    border-radius: 4px !important; /* Більш квадратні кути */
+    background-color: #1a1e29 !important; /* Темний фон інпуту */
+    color: #ffffff !important; 
+    font-size: 13px !important; 
+}
+
+.header-search-input::placeholder { color: #666; }
+.header-search-input:focus { 
+    background-color: #232836 !important; 
+    outline: 1px solid #4caf50; 
+}
+
+.theme-btn {
+    cursor: pointer; padding: 6px 15px; border-radius: 4px; 
+    border: none; background: #1a1e29; color: #a0a5b1; 
+    font-weight: bold; font-size: 12px; text-transform: uppercase;
+    margin-right: 20px;
+}
+.theme-btn:hover { color: #fff; background: #232836; }
+
+
+/* =========================================
+   4. ГОЛОВНИЙ КАРКАС (.wrapper)
+   ========================================= */
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    width: 95%;
+    max-width: 1400px;
+    margin: 30px auto 50px auto;
+    
+    background-color: var(--container-bg); /* Тепер він прозорий на головній */
+    border-radius: 15px;
+    box-shadow: none; /* Прибрали загальну тінь */
+    padding: 0;       /* Прибрали відступи, щоб постери були на весь екран */
+    box-sizing: border-box;
+    transition: background-color 0.4s ease;
+}
+
+/* Фрейм стає невидимим на сторінці series.php */
+.page-series .wrapper {
+    background-color: transparent !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+}
+/* =========================================
+   5. КАТАЛОГ ФІЛЬМІВ (Головна) - 5 в ряд
+   ========================================= */
+.movies-list-container {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr); /* РІВНО 5 КОЛОНОК */
+    gap: 35px 20px; 
+    width: 100%;
+    max-width: 1200px; /* Обмежуємо ширину, щоб постери не ставали гігантськими */
+    margin: 0 auto;    /* Центруємо сітку на екрані */
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* Адаптивність для менших екранів */
+@media (max-width: 1100px) {
+    .movies-list-container { grid-template-columns: repeat(4, 1fr); }
+}
+@media (max-width: 850px) {
+    .movies-list-container { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 550px) {
+    .movies-list-container { grid-template-columns: repeat(2, 1fr); }
+}
+
+.movie-card {
+    width: 100%; /* Розтягується на ширину колонки */
+    display: flex; 
+    flex-direction: column;
+    background: transparent !important; /* Жодного фону картки */
+    border: none !important; 
+    box-shadow: none !important; 
+    padding: 0 !important;
+    text-decoration: none;
+}
+
+.movie-card:hover .movie-poster-wrap { 
+    transform: translateY(-8px); 
+    box-shadow: 0 12px 25px rgba(0,0,0,0.5); /* Сильна тінь при наведенні */
+}
+
+.movie-poster-wrap {
+    height: 290px; /* Ідеальна висота для постерів */
+    width: 100%; 
+    border-radius: 8px; /* Акуратні кути як на фото */
+    box-shadow: 0 6px 15px rgba(0,0,0,0.3); /* Тінь під самим постером */
+    margin-bottom: 12px; 
+    overflow: hidden;
+    background: #222;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.movie-poster-wrap img { 
+    width: 100%; 
+    height: 100%; 
+    object-fit: contain; /* Постер не буде обрізатися, але може мати невеликі поля */
+    transition: transform 0.3s ease;
+}
+
+/* Назви під постерами */
+.movie-card h4 { 
+    font-size: 15px; 
+    text-align: center; 
+    margin: 0 0 5px 0; 
+    color: var(--text-color); 
+    font-weight: 600;
+    /* Ці 3 рядки обрізають занадто довгу назву трьома крапками (...) */
+    white-space: nowrap; 
+    overflow: hidden; 
+    text-overflow: ellipsis; 
+}
+
+.movie-card-meta { 
+    color: var(--text-muted); 
+    font-size: 12px; 
+    text-align: center; 
+    margin: 0; 
+}
+/* =========================================
+   6. СТОРІНКА ДЕТАЛЕЙ (series.php)
+   ========================================= */
+.movie-hero-bg {
+    position: absolute; top: 0; left: 0; width: 100%; height: 85vh;
+    background-size: cover; background-position: center 15%;
+    z-index: 0; pointer-events: none;
+    -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+    mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+}
+
+.movie-details-page {
+    margin-top: 45vh;
+    /* МЕНЯЕМ ЭТУ СТРОКУ: теперь фрейм использует свою личную переменную */
+    background-color: var(--series-frame) !important;
+    border-radius: 15px;
+    box-shadow: 0 -10px 40px rgba(0,0,0,0.3);
+    max-width: 1000px;
+    margin-left: auto; margin-right: auto;
+    position: relative; z-index: 10;
+    padding: 40px; box-sizing: border-box;
+    transition: background-color 0.4s ease;
+}
+
+.back-link { margin-bottom: 25px; display: inline-block; font-size: 15px; }
+.movie-content-flex { display: flex; gap: 40px; flex-wrap: wrap; }
+.movie-poster-box { flex: 1; min-width: 250px; max-width: 300px; }
+.movie-poster-box img { width: 100%; border-radius: 10px; box-shadow: 0 10px 20px rgba(0,0,0,0.3); }
+.no-poster { width: 100%; height: 400px; background: var(--badge-bg); display: flex; align-items: center; justify-content: center; border-radius: 10px; }
+
+.movie-info-box { flex: 2; min-width: 300px; }
+.movie-info-box h1 { font-size: 32px; margin-bottom: 20px; }
+.movie-badges { margin-bottom: 25px; }
+.badge { background: var(--badge-bg); padding: 6px 12px; border-radius: 5px; margin-right: 8px; font-size: 14px; font-weight: bold; display: inline-block; }
+.badge-rating { background: #f1c40f; color: #000; }
+
+.movie-info-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+.movie-info-table td { padding: 8px 0; border: none; }
+.info-label { width: 150px; color: var(--text-muted); font-weight: normal; }
+.movie-info-box h3 { margin-top: 20px; border-bottom: 2px solid var(--border-color); padding-bottom: 10px; }
+.movie-description { line-height: 1.6; font-size: 15px; }
+
+.trailer-box { margin-top: 50px; padding-top: 20px; border-top: 2px solid var(--border-color); }
+.trailer-box iframe { width: 100%; height: 500px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+.external-video { padding: 20px; text-align: center; }
+.btn-watch { background: #e74c3c; color: white; padding: 15px 30px; border-radius: 8px; }
+.no-video { padding: 40px; background: rgba(255,0,0,0.1); color: #e74c3c; text-align: center; border-radius: 10px; font-weight: bold; }
+
+/* =========================================
+   7. ПІДВАЛ ТА ІНШЕ
+   ========================================= */
+.site-footer {
+    background: transparent; padding: 20px 0; margin-top: auto;
+    width: 100%; text-align: center; position: relative; z-index: 10;
+}
+.footer-links a, .footer-links span { color: var(--text-color); font-weight: bold; padding: 0 5px; }
+.footer-links a:hover { color: #4caf50; text-decoration: underline; }
+.footer-copyright { font-size: 13px; color: var(--text-muted); margin-top: 8px; }
+
+.back-to-top {
+    display: none; position: fixed; bottom: 30px; right: 30px;
+    background: #4caf50; color: white; padding: 12px 18px; border-radius: 50px;
+    font-size: 20px; z-index: 1000; box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+.back-to-top:hover { background: #2e7d32; }
+/* =========================================
+   СОРТУВАННЯ ТА ФІЛЬТРИ НА ГОЛОВНІЙ
+   ========================================= */
+/* Змушуємо всі посилання та текст у блоці сортування змінювати колір */
+.sort-bar a, 
+.sort-bar span,
+.filter-section a,
+.filter-section span {
+    color: var(--sort-text) !important;
+    text-decoration: none !important;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+.sort-bar a:hover,
+.filter-section a:hover {
+    color: var(--sort-text-hover) !important;
+}
+
+/* Робимо загальний текст на сторінці (наприклад, "Актуальний список...") правильного кольору */
+.wrapper h2, 
+.wrapper h3 {
+    color: var(--text-color) !important;
+}
+/* =========================================
+   6. КНОПКИ КЕРУВАННЯ В КАРТЦІ (АДМІН)
+   ========================================= */
+.admin-actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: auto; 
+    padding-top: 8px !important;
+    margin-left: 5px !important;
+    /* Лінія над кнопками адаптується до теми */
+    border-top: 1px solid var(--border-color) !important; 
+    width: 100%;
+}
+
+.admin-actions a {
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 0.85em;
+    /* Колір тексту зі змінної */
+    color: var(--admin-btn-text) !important; 
+    transition: transform 0.2s, filter 0.2s, background-color 0.4s ease;
+    text-decoration: none;
+}
+
+/* Кольори фону зі змінних */
+.btn-edit { background-color: var(--admin-edit-bg) !important; }
+.btn-delete { background-color: var(--admin-delete-bg) !important; }
+
+.admin-actions a:hover {
+    transform: scale(1.05);
+    filter: brightness(1.1);
+}
+/* =========================================
+   8. АДМІН-ПАНЕЛЬ (ФОРМИ, ВХІД, ДОДАВАННЯ)
+   ========================================= */
+/* Контейнери форм */
+.login-box, .edit-form {
+    background: var(--container-bg); /* Беремо фон з теми */
+    color: var(--text-color);
+    padding: 30px 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    margin: 50px auto;
+    box-sizing: border-box;
+}
+
+.login-box { width: 350px; text-align: center; }
+.edit-form { max-width: 800px; }
+
+.edit-form h2 {
+    margin-bottom: 25px;
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 10px;
+}
+
+/* Налаштування таблиці всередині форми */
+.edit-form table { width: 100%; border-collapse: collapse; }
+.edit-form td { padding: 10px 5px; vertical-align: middle; }
+.edit-form td:first-child { 
+    width: 35%; 
+    font-weight: bold; 
+    color: var(--text-muted); 
+}
+
+/* Поля вводу (Інпути) */
+input[type="text"], input[type="password"], input[type="number"], select, textarea {
+    width: 100%;
+    padding: 12px 15px;
+    margin: 5px 0;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-family: inherit;
+    /* Інпути змінюють колір залежно від теми */
+    background-color: var(--bg-color); 
+    color: var(--text-color);
+    transition: border-color 0.3s, background-color 0.3s, color 0.3s;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #4caf50;
+    outline: none;
+    box-shadow: 0 0 5px rgba(76, 175, 80, 0.3);
+}
+
+/* Кнопки збереження та входу */
+.btn-login, .btn-save, input[type="submit"] {
+    background: #2e7d32;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    transition: background 0.3s, transform 0.2s;
+}
+.btn-login { width: 100%; margin-top: 15px; }
+.btn-login:hover, .btn-save:hover, input[type="submit"]:hover { 
+    background: #1b5e20; 
+    transform: translateY(-2px);
+}
+
+/* Кнопки скасування та очищення */
+.btn-cancel, input[type="reset"] {
+    background: #e0e0e0;
+    color: #333 !important;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    margin-left: 10px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.3s, transform 0.2s;
+}
+.btn-cancel:hover, input[type="reset"]:hover { 
+    background: #bdbdbd; 
+    transform: translateY(-2px);
+}
+
+/* Динамічні актори */
+.actor-row { display: flex; align-items: center; margin-bottom: 8px; }
+.actor-row input { margin-bottom: 0 !important; }
+
+.add-actor-btn { 
+    background-color: #2196f3; color: white; border: none; 
+    padding: 8px 15px; border-radius: 5px; cursor: pointer; 
+    margin-top: 5px; font-weight: bold; transition: 0.2s;
+}
+.add-actor-btn:hover { background-color: #1976d2; }
+
+.remove-actor-btn { 
+    background-color: var(--admin-delete-bg); 
+    color: var(--admin-btn-text); 
+    border: none; padding: 12px 15px; border-radius: 5px; 
+    cursor: pointer; margin-left: 10px; font-weight: bold; 
+}
+
+/* Зоряний рейтинг */
+.star-rating { 
+    font-size: 32px; cursor: pointer; user-select: none; 
+    color: #ccc; transition: color 0.2s; display: inline-block; 
+}
